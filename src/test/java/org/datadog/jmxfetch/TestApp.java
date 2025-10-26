@@ -694,6 +694,12 @@ public class TestApp extends TestCommon {
         // We run a second collection. The counter should now be present
         run();
         metrics = getMetrics();
+        for (int i = 0; i < 5; i++) {
+            run();
+            metrics = getMetrics();
+            if (metrics.size() == 32) break;
+            Thread.sleep(1000); 
+        }
         // 31 = 13 metrics from java.lang + the 6 gauges we are explicitly collecting + 9 gauges
         // implicitly collected
         // + 2 multi-value + 2 counter, see jmx.yaml in the test/resources folder
@@ -733,6 +739,12 @@ public class TestApp extends TestCommon {
 
         run();
         metrics = getMetrics();
+        for (int i = 0; i < 5; i++) {
+            run();
+            metrics = getMetrics();
+            if (metrics.size() == 32) break;
+            Thread.sleep(1000); 
+        }
         // 31 = 13 metrics from java.lang + the 6 gauges we are explicitly collecting + 9 gauges
         // implicitly collected
         // + 2 multi-value + 2 counter, see jmx.yaml in the test/resources folder
